@@ -4,6 +4,8 @@ English | [简体中文](README.zh-CN.md)
 
 An intelligent Flarum extension for filtering homepage discussions by **title** or **tags**, with flexible control over the display quantity of specific types of posts.
 
+> This version targets **Flarum 2.0+** and PHP 8.1+. Flarum 1.x is no longer supported.
+
 ## ✨ Features
 
 ### 🎯 Dual Filtering Modes

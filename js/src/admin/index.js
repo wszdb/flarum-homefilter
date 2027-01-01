@@ -1,7 +1,7 @@
 import app from 'flarum/admin/app';
 
 app.initializers.add('wszdb/flarum-homefilter', () => {
-  app.extensionData
+  app.registry
     .for('wszdb-homefilter')
     .registerSetting({
       setting: 'wszdb-homefilter.keywords',
