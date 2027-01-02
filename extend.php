@@ -6,6 +6,7 @@ use Flarum\Discussion\Search\DiscussionSearcher;
 use Flarum\Extend;
 use Flarum\Search\Database\DatabaseSearchDriver;
 use Wszdb\HomeFilter\Filter\HomeFilter as HomeFilterFilter;
+use Wszdb\HomeFilter\Middleware\EnsureListTotal;
 
 return [
     (new Extend\Frontend('forum'))->js(__DIR__.'/js/dist/forum.js'),
@@ -14,6 +15,9 @@ return [
 
     (new Extend\SearchDriver(DatabaseSearchDriver::class))
         ->addMutator(DiscussionSearcher::class, HomeFilterFilter::class),
+
+    (new Extend\Middleware('api'))
+        ->add(EnsureListTotal::class),
 
     (new Extend\Settings())
         ->serializeToForum('homefilter.keywords', 'wszdb-homefilter.keywords', function ($value) {
